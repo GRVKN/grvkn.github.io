@@ -34,3 +34,9 @@
 /* Keep the default Studio launcher above its navigation; only real controls capture clicks. */
 :host{pointer-events:none}.alice-host{pointer-events:none}.launcher,.panel{pointer-events:auto}
 @media(max-width:620px){.studio-movable:not(.launcher-positioned){bottom:calc(98px + env(safe-area-inset-bottom,0px))}}
+
+/* UI labels keep words intact; prose and URLs may still wrap freely. */
+.panel>nav,.mode{flex-wrap:wrap;gap:8px}
+.panel>nav button,.mode button,.choices button,.guide-list button,.voice-controls button{overflow-wrap:normal;word-break:normal;hyphens:none;white-space:normal;min-width:min-content}
+.panel>nav button,.mode button{flex:1 0 auto}
+.panel.avatar-expanded{grid-template-rows:auto auto minmax(0,1fr) auto}
