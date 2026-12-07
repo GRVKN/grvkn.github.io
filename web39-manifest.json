@@ -1,0 +1,132 @@
+{
+  "webBase": "3009c84f807f54890a7d3768778b81d3a227d328",
+  "appSource": "cdf14dbf735261f3ad41d05d86cbdd52681416c3",
+  "ciSource": "1a16cf6010cdd0483ddf460869b3687a0d499688",
+  "verifiedRun": 47915099787,
+  "version": "0.16.0",
+  "build": 39,
+  "payloadSha256": "07144e5857feaef658c08a4b9bb7db0619dd751ae7fdacec84cba6dfe1aba1c5",
+  "payloadBytes": 2436817,
+  "files": [
+    {
+      "path": "app/assets/AssetManifest.bin",
+      "gitSha": "d3c6590bca0d1a530bb1aad425a09f083745cd6a",
+      "sha256": "77c30d34626d8007e91fd2757892f686141cd5253d8c194956435788702608b9",
+      "bytes": 3465
+    },
+    {
+      "path": "app/assets/AssetManifest.bin.json",
+      "gitSha": "e4193ade92ba5da8d38b7f34a1dcc68195a4d9cc",
+      "sha256": "995d5ae738b98db1d61065b2dc9299c76ec825594fc485896a284f69c0dc9f72",
+      "bytes": 4622
+    },
+    {
+      "path": "app/assets/AssetManifest.json",
+      "gitSha": "d662108304f9baac561821702a94c10f1c8613c1",
+      "sha256": "d3de57c6e8da74aefd8506757ed6dcd50c61db92b0f99dbcf9786fa24f3cb363",
+      "bytes": 3205
+    },
+    {
+      "path": "app/assets/FontManifest.json",
+      "gitSha": "1c8f1e5b0bf84c3ba84bc3bd425ed57f5e1c19c3",
+      "sha256": "7bd0580b4cded5e0dd217fa4482564485eeb5f5c1824d70e2ee3e84f0fc26635",
+      "bytes": 637
+    },
+    {
+      "path": "app/assets/NOTICES",
+      "gitSha": "03f63587cb939460123589de5130ad98ddf7cd7b",
+      "sha256": "22889fefde30c4c1e506c023c7050a1292d3d11ccde5099ef6f5f41b9e175f42",
+      "bytes": 1770401
+    },
+    {
+      "path": "app/assets/assets/fonts/Fraunces-Variable.ttf",
+      "gitSha": "8210f9488d3c732359a9292dd09aca3f2bae830e",
+      "sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb",
+      "bytes": 360440
+    },
+    {
+      "path": "app/assets/assets/fonts/Fraunces_OFL.txt",
+      "gitSha": "22fa7ce5733434d0c634f6e55116f410858e938c",
+      "sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b",
+      "bytes": 4391
+    },
+    {
+      "path": "app/assets/assets/fonts/Manrope-Variable.ttf",
+      "gitSha": "75274da58537d6123b14f2cd0c355ad4681fc2b3",
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "bytes": 164700
+    },
+    {
+      "path": "app/assets/assets/fonts/Manrope_OFL.txt",
+      "gitSha": "e271172a9ed0cddc895aabb6509f1c7d880b492d",
+      "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+      "bytes": 4387
+    },
+    {
+      "path": "app/assets/fonts/MaterialIcons-Regular.otf",
+      "gitSha": "eeec3e15f81d19a45d1726d1b5a6c92986b9eef9",
+      "sha256": "399ee92aa569f6f6058090f1178f210d9d31e9d99b7cabe6010a12d8f0c554af",
+      "bytes": 27856
+    },
+    {
+      "path": "app/flutter_bootstrap.js",
+      "gitSha": "182c02c2ceddf94a7eed7eb584c3d2c6cb71da11",
+      "sha256": "c431fc9de9df2150852c60a99b6d39b5802653c9a3ef698d3adc1d8d0db89f27",
+      "bytes": 10035
+    },
+    {
+      "path": "app/index.html",
+      "gitSha": "82cbbf5966d95d39febe1e257b7a29a8cbf89158",
+      "sha256": "e26cf27acf6150202c305665e9683a9260627e54bf28d331610f694645ce24fa",
+      "bytes": 1257
+    },
+    {
+      "path": "app/main.dart.js",
+      "gitSha": "5173d992d9605028817a9f21ca0bc2fdba264b67",
+      "sha256": "97d646264d404c3fa6e39af4f4f1823e5d79b29dff19edb505616921e23516b6",
+      "bytes": 4389114
+    },
+    {
+      "path": "app/version.json",
+      "gitSha": "d45d60758fa2275f6a889bd81bd9770384380aef",
+      "sha256": "e1f1440aabfd8aa52dedbc4d739038ebb1e2b4a1869c1b42a0e982eebfa61b89",
+      "bytes": 82
+    },
+    {
+      "path": "alice/widget.css",
+      "gitSha": "087f4e206c2aff2527c024abb91db281ee84c00c",
+      "sha256": "992165c3e2e3e81520494a7a6b89c90da1f1a8968a2f63040e5c617a28ae2a62",
+      "bytes": 12976
+    },
+    {
+      "path": "werbung/app.js",
+      "gitSha": "29271ea3fab0bdf11a4e6dbe545e98a708c12867",
+      "sha256": "cdd83e8ed451877c88fcc4057f3838dc7beaf81ef746afcff23600f13448c04c",
+      "bytes": 150421
+    },
+    {
+      "path": "werbung/house-ad.js",
+      "gitSha": "2d9fa1045afc34aa116892862108142a43bfa6c6",
+      "sha256": "634f6e1014bbad11c1da4a249dcf85f4fa4a9746d58d5e2543c34b3cb4d881cb",
+      "bytes": 3036
+    },
+    {
+      "path": "werbung/index.html",
+      "gitSha": "b4b8f174c3c2bfa0f40ab2a329cd7b5be2fbb89c",
+      "sha256": "a0127b11efffa7e1a137396181075fb73216daf71341b555d677a6f829f09add",
+      "bytes": 868
+    },
+    {
+      "path": "werbung/placement-preview.js",
+      "gitSha": "95f75433753e7b77393856fa9ddd3777cd680b7e",
+      "sha256": "e060a9691fcfeeee76a8ad7d20f4146730c06d369c786d3d7b30796c9be323ce",
+      "bytes": 8240
+    },
+    {
+      "path": "werbung/slots.js",
+      "gitSha": "284f7cbd7c8e3476a9359fadfada636df2e41bf5",
+      "sha256": "e463e1499671dd640f2c7d7a84d84e1b4435ad9288f7af57a2a1374595094086",
+      "bytes": 4803
+    }
+  ]
+}
