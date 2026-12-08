@@ -1,0 +1,42 @@
+{
+  "webBase": "e056d9c486728f4499506dea4753a656b7a16eab",
+  "appSource": "c8eafaaa0e26b949a795747ef866974626cdcdba",
+  "ciSource": "c8eafaaa0e26b949a795747ef866974626cdcdba",
+  "verifiedRun": 47986227677,
+  "version": "0.16.1",
+  "build": 40,
+  "payloadSha256": "45abdb3c847ffb05d959c178170e74308552abb80052a3a4990501d9ff068757",
+  "payloadBytes": 1782949,
+  "files": [
+    {
+      "path": "app/assets/fonts/MaterialIcons-Regular.otf",
+      "gitSha": "753358d306c8b3244e8c6ee0b55439186153717d",
+      "sha256": "77009d2665b67a17fdbccf6a7d2c09e455afa20d13de6073a99c47a51f046b80",
+      "bytes": 27972
+    },
+    {
+      "path": "app/flutter_bootstrap.js",
+      "gitSha": "743d7803defbc88fa8c64ff4b772d5231836a4a1",
+      "sha256": "09032a375f328f39962bead90c89a192810d262ee582be77bdac34301e518e30",
+      "bytes": 10035
+    },
+    {
+      "path": "app/index.html",
+      "gitSha": "10b91158e3ca3a0ecf04ab69591ddce107192557",
+      "sha256": "1dc6ab8d22d3daeef21d43468265f7227a84603899ea00236dfaa34f2ca12555",
+      "bytes": 1257
+    },
+    {
+      "path": "app/main.dart.js",
+      "gitSha": "4397fe545d74c3f6d2ad82bcbb711e948a949de8",
+      "sha256": "ba97cb55a5bc9fedbf018494471f3ee309a4de23abe8da083927d5b30fa3af95",
+      "bytes": 4397186
+    },
+    {
+      "path": "app/version.json",
+      "gitSha": "a98d574073174fd640588d131c607d42e939b356",
+      "sha256": "4b5cba6f25a109aa3030a978096087a68c7f0be5a2d7e4ef4d5ad10bbed76e2e",
+      "bytes": 82
+    }
+  ]
+}
