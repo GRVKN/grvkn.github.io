@@ -1,19 +1,31 @@
 {
-    "name": "GRVKN",
-    "short_name": "GRVKN",
-    "start_url": ".",
-    "display": "standalone",
-    "background_color": "#070908",
-    "theme_color": "#B7FF3C",
-    "description": "Lokale Unternehmen per Video entdecken.",
-    "orientation": "portrait-primary",
-    "prefer_related_applications": false,
-    "icons": [
-        {
-            "src": "icons/grvkn.svg",
-            "sizes": "any",
-            "type": "image/svg+xml",
-            "purpose": "any maskable"
-        }
-    ]
+  "name": "GRVKN",
+  "short_name": "GRVKN",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#070908",
+  "theme_color": "#B7FF3C",
+  "description": "Lokale Unternehmen per Video entdecken.",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/grvkn-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/grvkn-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/grvkn-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }

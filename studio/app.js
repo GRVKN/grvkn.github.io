@@ -9,6 +9,7 @@ import { sharingView, qrSvg, qrPng } from './sharing.js';
 import { account, studioOwner } from './client.js';
 import { publishing, publicationState, publicationStatusMarkup, publicationMarkup, studioPublicationMarkup, publishCurrent, setPublicationFile, resetPublicationFile, readPublicationInputs, prepareReplacement } from './publisher.js';
 import {mountAlice} from '../alice/widget.js';
+import {androidAppEntry} from './app-entry.js';
 
 const $ = selector => document.querySelector(selector);
 const esc = escapeHtml;
@@ -319,6 +320,7 @@ async function pilotAction(action, button) {
     return true;
   }
   if(action==='billing-checkout'){
+    if(androidAppEntry){toast('Buchungen sind in der Android-App noch nicht verfügbar.');return true;}
     const plan=$('#studio-plan')?.value;await runTask('billing',async()=>{const result=await api('/api/billing/checkout',{method:'POST',body:{plan}});if(new URL(result.url).origin!=='https://checkout.stripe.com')throw new Error('Ungültiger Zahlungslink.');location.assign(result.url);});return true;
   }
   if (action === 'production-mode') { if (!activeProduction()) { productionMode = button.dataset.mode; costConsent = false; productionEstimate=null;render(); } return true; }
