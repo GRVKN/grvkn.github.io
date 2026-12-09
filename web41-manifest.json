@@ -1,0 +1,162 @@
+{
+  "webBase": "0927bb0aafaf6f9605379656bd3e7f172b50ee7a",
+  "appSource": "0bc8352a9f3df4eb85a8934774b90507bbccaccc",
+  "ciSource": "0bc8352a9f3df4eb85a8934774b90507bbccaccc",
+  "verifiedRun": 48411962151,
+  "version": "0.17.0",
+  "build": 41,
+  "payloadSha256": "afc9da01f39f9e16b7fc727dce3de6348a8680dc7faac166d0f0a770e3a7fc9c",
+  "payloadBytes": 2470022,
+  "files": [
+    {
+      "path": "app/assets/AssetManifest.bin",
+      "gitSha": "4a2f82b160dea8429671e734c3b2a37c97f48201",
+      "sha256": "01d62b1da44188ec1e8e92b84668b51328ec6bc475a75110c672308df928fbb0",
+      "bytes": 3550
+    },
+    {
+      "path": "app/assets/AssetManifest.bin.json",
+      "gitSha": "a88f6b2febedf60296fe95e5df6506f49e8358e4",
+      "sha256": "6bb44992bf5c31670c12fca0b974a4e00be3925d1db62a0a589469b69460185a",
+      "bytes": 4738
+    },
+    {
+      "path": "app/assets/AssetManifest.json",
+      "gitSha": "4fa4ef4fa38be2025d258ac36035c6c0eaf981a3",
+      "sha256": "a3f8477215ff223c760f031f14ce58f60ff28f65714d6b899baadff841ea1645",
+      "bytes": 3283
+    },
+    {
+      "path": "app/assets/assets/branding/grvkn_official.webp",
+      "gitSha": "06e3b95034508469c0978a2178c4b4f8e3725fb6",
+      "sha256": "e869997fbc01f1f67ddf35f831e117592833a2f7a096f6a534e453a4def88d6f",
+      "bytes": 14902
+    },
+    {
+      "path": "app/assets/fonts/MaterialIcons-Regular.otf",
+      "gitSha": "a1dbe2e9de6b69503140d00b161ff10cacc88440",
+      "sha256": "248f9016b706f1f170c7e274064773c4dbf1a6d7c333e85d26c8f5ea0d45e029",
+      "bytes": 28748
+    },
+    {
+      "path": "app/favicon.png",
+      "gitSha": "7ec2df78df77c6cf7eb7c90045ac6474dea6b46e",
+      "sha256": "7734ebfeecd38a8ca8135d8a6d295e519bf2ef4699a61feeadc809c7e45d651f",
+      "bytes": 9021
+    },
+    {
+      "path": "app/flutter_bootstrap.js",
+      "gitSha": "b16a913ac888745d44fc06e96eeadbedfc9a0140",
+      "sha256": "9d922291df4943b74d40294fe4daa8e4490ca2d03eb523caf2a5c3da09d864c1",
+      "bytes": 10035
+    },
+    {
+      "path": "app/icons/grvkn-192.png",
+      "gitSha": "a318f02caef91dd9c0bcf0e6bb847a26b44422ed",
+      "sha256": "b45d80f51c53016b8fbbd6b63b37841b3d6ce92ab4b81a689c2a8e3e4e2df7e3",
+      "bytes": 52431
+    },
+    {
+      "path": "app/icons/grvkn-512.png",
+      "gitSha": "8f2a793a6edd0d8bbc42d63098d4da5e461c0a7b",
+      "sha256": "23d2051a99fac2c01509e18ff16995b6c9786e70d49957b5c45424ec49311382",
+      "bytes": 213094
+    },
+    {
+      "path": "app/icons/grvkn-maskable-512.png",
+      "gitSha": "d2a4ca299fb4a818fb8de7340c4f256cebf0718e",
+      "sha256": "df64235099477a895dd8cff1457f20e81ed53f7d312a7f74b77427bb0cb11b52",
+      "bytes": 129831
+    },
+    {
+      "path": "app/index.html",
+      "gitSha": "3e04a8e30bd1760aedc82678234fc36e10903e36",
+      "sha256": "1cb0faafb13e49260086c9ff7324109595b1e31acdd7b26a19d3f82ca4f2d119",
+      "bytes": 1253
+    },
+    {
+      "path": "app/main.dart.js",
+      "gitSha": "8da816f1eb77c50e10961e262cdadedee14782e8",
+      "sha256": "899e50cf42b2def0920b9c233f92fe5ec37f40dd5f954055d6c36cb650afe4c3",
+      "bytes": 4433671
+    },
+    {
+      "path": "app/manifest.json",
+      "gitSha": "58b65b0239b7cd71e03c1a265c7eb56c3556826b",
+      "sha256": "3e089275e4482efbc390dd95a1da30261485448ae873366c6460ef864670a110",
+      "bytes": 698
+    },
+    {
+      "path": "app/version.json",
+      "gitSha": "cab3dd8ca8f7f2f5bc358d53612f2777e0071807",
+      "sha256": "9062b1850d3f12234067c79af6c9259c9cac4defe7f828c18a52c8365f61a27d",
+      "bytes": 82
+    },
+    {
+      "path": "studio/access.js",
+      "gitSha": "da69c14f0fd51f9a6fa3559341d0450d1601770b",
+      "sha256": "5f2ac5980d1ce961eed7a4379f5a595ea9ba45d963458b293ee08a35911082a5",
+      "bytes": 19423
+    },
+    {
+      "path": "studio/app-entry.js",
+      "gitSha": "8094d0842a4f0be6b400eb64430d21542cb55c1e",
+      "sha256": "771ead365b540be3e21daf4cfce8fd39b37466713b3abab688a24e0a08e22ea5",
+      "bytes": 614
+    },
+    {
+      "path": "studio/app.js",
+      "gitSha": "094276069a60b0beddb1ccdfa373c3de85995ac4",
+      "sha256": "cd1830a4e865f69e07a3635950273fb89f583f1005b01d1348420b31e4781913",
+      "bytes": 92296
+    },
+    {
+      "path": "studio/chunks/app-RNIOETIX.js",
+      "gitSha": "0f9c3c5ad708d7906f702b8750d31ddebbcc1170",
+      "sha256": "e4bd0c192899120eff7012ce6d76c220be16a8eea414c6c8708d8500565a1672",
+      "bytes": 204883
+    },
+    {
+      "path": "studio/security-view.js",
+      "gitSha": "b8df4293fdc64f8951cd0cad49c887f774aa8674",
+      "sha256": "2c191042ac1c16ca534067d93a303ef0b6bf4c5d4a528229b92b2a0694c9e60b",
+      "bytes": 7222
+    },
+    {
+      "path": "werbung/app.js",
+      "gitSha": "94496e9bd34c013858c64c41d611863a5a34bc34",
+      "sha256": "d463d3057e636dd96e8e7cb2ba87395f4bf39294858efcc978ec77926c18ab98",
+      "bytes": 151210
+    },
+    {
+      "path": "werbung/house-ad.js",
+      "gitSha": "2a43ec83e32d0bdbd9fcd2deb5529da0551e1dde",
+      "sha256": "80768ee714971f982e06b38f16d5de340f64fcb329f1f6f571f93465fa084949",
+      "bytes": 3159
+    },
+    {
+      "path": "werbung/placement-preview.js",
+      "gitSha": "edfb994f4b83be498aa09ed57b446e52f921e1d7",
+      "sha256": "1a271a6b177c9eebc444b5e8abfffb191d0e2736bb92d142b10b5e21cf957ef0",
+      "bytes": 8540
+    },
+    {
+      "path": "app-privacy.html",
+      "gitSha": "88316b0e9f0e2d0365ab0d42c9054f1169f7a96b",
+      "sha256": "439f0c6c2c33cd8f87ff36e89166e3dc74d7c5e9cefb82291cb63ecb12e7d345",
+      "bytes": 9997
+    },
+    {
+      "path": "account-deletion.html",
+      "gitSha": "a15e3534675528a212dbf03ed3c48b7b439e3ab6",
+      "sha256": "db22554ce137c6f547991ee1db966272d3cbdf0a4a5d01be5a60dba06227db19",
+      "bytes": 2793
+    },
+    {
+      "path": "gebrauchtes-regeln.html",
+      "gitSha": "bcb869634d9ea01efc7120d56082591d430b943b",
+      "sha256": "0affdf12fe250810f11a7da98f03fcb8e36602a9f805fa86f6c563e3e3ed03b7",
+      "bytes": 2854
+    }
+  ]
+}
