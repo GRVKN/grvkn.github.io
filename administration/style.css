@@ -2,3 +2,5 @@
 
 h1,h2,h3{overflow-wrap:anywhere}.access-card{min-width:0}.access-card input{min-width:0;width:100%}.topbar nav{flex-wrap:wrap}
 .push-controls{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:20px 0}.push-controls h2{margin-top:0;font-size:1.2rem}.push-controls p{margin-bottom:10px}#push-status{font-weight:600}
+
+.push-help{padding:14px 16px;border:1px solid #d5bd79;border-radius:10px;background:#fff8df;margin-top:12px}.push-help p{margin-bottom:0}
