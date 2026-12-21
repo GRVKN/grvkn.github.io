@@ -4,3 +4,7 @@ h1,h2,h3{overflow-wrap:anywhere}.access-card{min-width:0}.access-card input{min-
 .push-controls{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:20px 0}.push-controls h2{margin-top:0;font-size:1.2rem}.push-controls p{margin-bottom:10px}#push-status{font-weight:600}
 
 .push-help{padding:14px 16px;border:1px solid #d5bd79;border-radius:10px;background:#fff8df;margin-top:12px}.push-help p{margin-bottom:0}
+.finance-scroll{overflow:auto}.finance-scroll table{border-collapse:collapse;width:100%;font-size:.9rem}.finance-scroll th,.finance-scroll td{text-align:left;vertical-align:top;padding:.7rem;border-bottom:1px solid #d5e0d9}.finance-scroll small{overflow-wrap:anywhere}.finance-warning{color:#8f4b00;font-weight:700}.gift-review{padding:1rem;border:1px solid #d5e0d9;border-radius:12px;margin:1rem 0}#commerce-administration{margin-top:2rem}
+
+.finance-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:12px 0}.finance-form input,.finance-form select{min-width:0;width:100%}
+#notice-form{display:grid;gap:16px;max-width:760px}#notice-text{overflow-wrap:anywhere}
