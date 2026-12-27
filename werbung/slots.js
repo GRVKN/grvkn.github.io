@@ -15,10 +15,12 @@ export async function installHomepageAdvertising(){
  try{
   const results=await Promise.allSettled([api('/catalog'),api('/delivery?surface=homepage&region='+encodeURIComponent(mount.dataset.grvknRegion||'grafschaft-bentheim'))]);
   const catalog=results[0].status==='fulfilled'?results[0].value:{};
+  house.hidden=catalog.houseAdsEnabled===false;
+  if(catalog.bookingHintsEnabled===false)house.querySelector('[data-grvkn-house-link="booking"]')?.remove();
   if(results[1].status!=='fulfilled')return;
   const delivery=results[1].value;
   campaign=delivery.campaigns?.find(c=>c.placement==='homepage');
-  if(!campaign){if(catalog.google?.enabled&&catalog.google.siteOrigin===window.location.origin){const google=document.createElement('div');google.className='grvkn-google-slot';google.style.cssText='max-width:1120px;margin:24px auto;min-height:100px';google.hidden=true;mount.after(google);prepareGoogleSlot(google,catalog.google);const observer=new MutationObserver(()=>{house.hidden=!google.hidden;});observer.observe(google,{attributes:true,attributeFilter:['hidden']});window.addEventListener('pagehide',()=>observer.disconnect(),{once:true});}return;}
+  if(!campaign){if(catalog.google?.enabled&&catalog.google.siteOrigin===window.location.origin){const google=document.createElement('div');google.className='grvkn-google-slot';google.style.cssText='max-width:1120px;margin:24px auto;min-height:100px';google.hidden=true;mount.after(google);prepareGoogleSlot(google,catalog.google);const observer=new MutationObserver(()=>{house.hidden=catalog.houseAdsEnabled===false||!google.hidden;});observer.observe(google,{attributes:true,attributeFilter:['hidden']});window.addEventListener('pagehide',()=>observer.disconnect(),{once:true});}return;}
   const section=document.createElement('section');section.className='sponsor';section.setAttribute('aria-label','Werbung von '+campaign.advertiser);
   const link=safeLink(campaign.targetUrl);if(!link)return;house.remove();
   if(campaign.imageUrl){const img=document.createElement('img');img.src=campaign.imageUrl;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();section.append(img);}
