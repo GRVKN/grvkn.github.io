@@ -1,3 +1,4 @@
+import {privateListingModerationMarkup,bindPrivateListingModeration,secondhandAdministrationRequest} from './private-listings.js';
 import {calculateVideoContribution,calculatePrivateSubscriptionContribution} from '../studio/video-economics.js';
 import {administrationRequest as api} from '../studio/administration-client.js';
 import {escapeHtml as esc} from '../studio/core.js';
@@ -35,18 +36,32 @@ export function summarizeCommerce(data){
  return {currencies:[...byCurrency.values()],active:[...active.values()],activeCount:active.size};
 }
 
+export function privateVideoModerationMarkup(assets=[]){
+ const pending=assets.filter(v=>v.state==='ready'&&v.listing_id&&v.review_state==='pending');
+ const history=assets.filter(v=>!pending.includes(v));
+ const card=(v,waiting)=>{
+  const ready=v.state==='ready'&&v.listing_id;
+  const label=v.state==='purged'?'Aufnahme entfernt':v.state==='failed'?'Verarbeitung fehlgeschlagen':v.state!=='ready'?'Video wird vorbereitet':v.review_state==='approved'?'Video freigegeben':v.review_state==='rejected'?'Video abgelehnt':'Video wartet auf Prüfung';
+  const form=(buttons)=>`<form data-video-review="${esc(v.id)}" data-listing="${esc(v.listing_id)}"><label>Prüfnotiz<input name="note" required minlength="8" maxlength="500"></label>${buttons}<p role="status"></p></form>`;
+  return `<div class="history" data-video-card="${esc(v.id)}"><strong>${esc(label)}</strong><p>Video ${esc(v.id)} · Anzeige ${esc(v.listing_id||'gelöscht')} · ${Number(v.duration_seconds||0)} s · ${Number(v.output_bytes||0)} Bytes</p><p class="muted">Verarbeitungsdauer: ${v.processing_ms==null?'noch nicht belegt':Number(v.processing_ms)+' ms (keine CPU-Abrechnung)'}</p>${ready?`<button data-video-preview="${esc(v.id)}" data-listing="${esc(v.listing_id)}">Private Vorschau</button>`:''}${waiting?form('<button name="approved">Video freigeben</button><button name="rejected">Video ablehnen</button>'):ready&&v.review_state==='approved'?`<p>Die Videoprüfung ist erledigt. Die Anzeige benötigt zusätzlich ihre eigene Freigabe und ein zugeordnetes gültiges Videorecht. Sandbox-Videos bleiben für Besucher unsichtbar.</p><details><summary>Freigabe entziehen</summary>${form('<button name="rejected">Videofreigabe entziehen</button>')}</details>`:ready&&v.review_state==='rejected'?`<details><summary>Erneut prüfen</summary>${form('<button name="approved">Nach erneuter Prüfung freigeben</button>')}</details>`:''}</div>`;
+ };
+ return `<section id="private-video-pending"><h4>Zur Videoprüfung (${pending.length})</h4>${pending.map(v=>card(v,true)).join('')||'<p>Keine verarbeiteten Videos warten auf Prüfung.</p>'}</section><details id="private-video-history"><summary>Geprüfte und bisherige Videos (${history.length})</summary>${history.map(v=>card(v,false)).join('')}</details>`;
+}
+
 export function createCommerceAdministration(document){
  const root=document.getElementById('commerce-administration');
  const checkoutRequest=crypto.randomUUID();
- let generation=0;
- const clear=()=>{generation++;root?.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();});root?.replaceChildren();};
+ let generation=0,previewGeneration=0;
+ const stopVideos=()=>root?.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();v.remove();});
+ const clear=()=>{generation++;previewGeneration++;stopVideos();root?.replaceChildren();};
  const load=async()=>{
   if(!root)return;
-  const epoch=++generation;
+  const epoch=++generation;previewGeneration++;stopVideos();
   root.textContent='Zahlungen und Guthaben werden geprüft …';
   try{
    const data=await api('commerce');if(epoch!==generation)return;
    let videos=null;try{videos=await api('private-video');}catch{/* Optional pending deployment. */}if(epoch!==generation)return;
+   let listings=null;try{listings=await secondhandAdministrationRequest('moderation');}catch{/* Existing native moderation endpoint may be unavailable; never report a false empty queue. */}if(epoch!==generation)return;
    let notices=null;try{notices=await api('contract-notices');}catch{/* Distinguish an unavailable extension from zero declarations. */}if(epoch!==generation)return;
    let confirmations=null;try{confirmations=await api('order-confirmations');}catch{/* An undeployed queue must not be reported as zero missing confirmations. */}if(epoch!==generation)return;
    let sandbox=null;try{sandbox=await api('sandbox-state');}catch{/* Available only for a bounded, explicitly configured Founder test. */}if(epoch!==generation)return;
@@ -54,6 +69,8 @@ export function createCommerceAdministration(document){
    root.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();});
    root.innerHTML=`<h2>Zahlungen, Rechte und Verbrauch</h2><p class="muted">Testkäufe sind markiert und zählen nicht als Einnahmen. Die Summen berücksichtigen alle erfassten Zeiträume; die Detailansicht zeigt die letzten 100 Vorgänge. Dies ist keine Steuerabrechnung.</p>
     <div class="counts"><div class="count"><strong>${totals.activeCount}</strong>Aktive bezahlte Rechte</div><div class="count"><strong>${Number(data.rewards?.coins||0)}</strong>Vergebene GraviCoins</div><div class="count"><strong>${Number(data.costs?.uncertainOperations||0)}</strong>KI-Vorgänge mit unklaren Kosten</div></div>
+    <h3>Videoprüfung</h3>${videos?privateVideoModerationMarkup(videos.assets||[]):'<p>Die Videoprüfung ist gerade nicht abrufbar.</p>'}
+    ${privateListingModerationMarkup(listings)}
     <h3>Kündigungen und Widerrufe</h3>${notices?((notices.notices||[]).map(n=>`<div class="history"><strong>${esc(n.kind==='withdrawal'?'Widerruf':'Kündigung')} · ${esc(stamp(n.received_at))}</strong><p>${esc(n.claimant_name)} · ${esc(n.claimant_email)} · Vertrag ${esc(n.contract_reference)}</p><p>${esc(n.cancellation_kind)} · Gewünschter Termin: ${esc(n.requested_end||'nächstmöglich')} · ${esc(n.reason||'')}</p><p>Bearbeitung: ${esc(n.status||'offen – sofort prüfen')} · Bestätigtes Vertragsende: ${esc(stamp(n.ends_at))} · Bestätigung an E-Mail-Dienst: ${n.delivered_at?esc(stamp(n.delivered_at)):'ausstehend – sofort prüfen'}</p></div>`).join('')||'<p>Keine eingegangenen Erklärungen.</p>'):'<p>Erklärungsübersicht noch nicht bereitgestellt. Kein Nachweis für null Vorgänge.</p>'}
     <h3>Bestellbestätigungen und Rechnungen</h3>${confirmations?`<p>${Number(confirmations.documents||0)} dauerhaft archivierte Bestätigungen, ${Number(confirmations.acceptedByEmailProvider||0)} an den E-Mail-Dienst übergeben, ${Number(confirmations.pending||0)} noch offen. Eine Anbieterannahme ist kein Posteingangsnachweis.</p>${(confirmations.recent||[]).map(c=>`<div class="history"><strong>${esc(c.product)}${c.test==='true'?' · TEST':''}</strong><p>Archiviert: ${esc(stamp(c.created_at))} · E-Mail-Dienst: ${esc(stamp(c.delivered_at))}${c.last_error?' · Offen: '+esc(c.last_error):''}</p></div>`).join('')}`:'<p>Die neue Bestätigungs-/Rechnungswarteschlange ist noch nicht bereitgestellt. Kein Nachweis für vollständig versandte Bestellunterlagen.</p>'}
     <button id="commerce-live-probe">Live-Konfiguration geschützt prüfen</button><p id="commerce-live-proof" role="status"></p>
@@ -67,7 +84,7 @@ export function createCommerceAdministration(document){
      <p class="finance-warning">Privat-Pro-Stressfall: je 5000 Abrufe und zwei berechnete Auslieferungswege ergeben im selben Modell ${esc(money(privateProStress.contributionEur*100))}. Stark nachgefragte Videos können Verlust verursachen; tatsächliche Größen, Gebühren und Traffic mit einem Plattformbudget abgleichen. Keine künstliche Abrufbegrenzung.</p>
      <p>${videos.videoPro?`Videoeinheiten aus Abos: ${Number(videos.videoPro.allocatedUnits||0)} tatsächlich zugeordnete Einheiten, davon ${Number(videos.videoPro.activeLiveUnits||0)} aktuell gültige Live-Zuordnungen und ${Number(videos.videoPro.testUnits||0)} Testzuordnungen. Keine Schätzung.`:'Verbrauch von Videoeinheiten: Erweiterung noch nicht bereitgestellt; kein Nullverbrauch behauptet.'}</p>
      <p class="finance-warning">Warnung: ${Number(videos.delivery?.streamedBytes||0)>20000000000?'Mehr als 20 GB private Videodaten beobachtet. Projektverbrauch und Belege abgleichen.':'Reale Gebühren, Moderationszeit, Worker-Verbrauch und Trafficrechnung vor Live-Verkauf messen. Es wird keine Abrufbegrenzung gesetzt.'}</p>
-     ${(videos.assets||[]).map(v=>`<div class="history"><strong>Video ${esc(v.id)}</strong><p>Anzeige ${esc(v.listing_id||'gelöscht')} · ${esc(v.state)} · Prüfung ${esc(v.review_state)} · ${Number(v.duration_seconds||0)} s · ${Number(v.output_bytes||0)} Bytes · Verarbeitungsdauer ${v.processing_ms==null?'noch nicht belegt':Number(v.processing_ms)+' ms (keine CPU-Abrechnung)'}</p>${v.state==='ready'&&v.listing_id?`<button data-video-preview="${esc(v.id)}" data-listing="${esc(v.listing_id)}">Private Vorschau</button><form data-video-review="${esc(v.id)}" data-listing="${esc(v.listing_id)}"><label>Prüfnotiz<input name="note" required minlength="8" maxlength="500"></label><button name="approved">Video freigeben</button><button name="rejected">Video ablehnen</button><p role="status"></p></form>`:''}</div>`).join('')}`:'<p>Videoerweiterung noch nicht bereitgestellt. Vorhandene Zahlungsübersicht bleibt nutzbar.</p>'}
+     `:'<p>Videoerweiterung noch nicht bereitgestellt. Vorhandene Zahlungsübersicht bleibt nutzbar.</p>'}
     <h3>Aktive Tarife und Zahlungsprobleme</h3>${(data.totals||[]).map(t=>`<div class="history"><strong>${esc(t.product_code)} · ${esc(t.provider)}</strong><p>${Number(t.active)} aktive Rechte, ${Number(t.paymentproblems||0)} ausstehende/gesperrte/abgelaufene Vorgänge.</p></div>`).join('')||'<p>Noch keine produktiven Tarifdaten.</p>'}
     <h3>KI, Speicher und Videoübertragung</h3><p>Berechnete API-Kosten: ${esc(usd(data.costs?.estimatedMicroUsd))} · Belegte tatsächliche API-Kosten: ${esc(usd(data.costs?.actualMicroUsd))}.</p><p>Speicher-/Traffic-/Worker-Rechnungen und Zahlungsgebühren kannst du unten mit Belegreferenz erfassen. API-Schätzungen und Rechnungsbeträge werden nicht ohne belegten Wechselkurs vermischt. Eine vollständige Nettomarge ist erst nach Abgleich aller Belege belastbar.</p>
     <p class="finance-warning">${data.readiness?.ready?'Produktionsdienst und globaler Kostenrahmen geprüft.':'Studio-Verkauf gesperrt: gültigen globalen Kostenrahmen und aktuellen Worker prüfen.'}</p>
@@ -100,13 +117,16 @@ export function createCommerceAdministration(document){
     try{const result=await api('sandbox-checkout',{method:'POST',body:{requestId:checkoutRequest}});const u=new URL(result.url);if(u.origin!=='https://checkout.stripe.com')throw Error('Ungültiger Testlink.');location.assign(u.href);}catch(e){out.textContent=e.message;button.disabled=false;}
    });
    root.querySelectorAll('[data-video-preview]').forEach(button=>button.addEventListener('click',async()=>{
-    button.disabled=true;try{const data=await api('private-video-preview',{method:'POST',body:{id:button.dataset.listing,assetId:button.dataset.videoPreview}});const video=document.createElement('video');video.controls=true;video.preload='none';video.src=data.url;video.style.maxWidth='100%';button.after(video);await video.play();}catch{button.textContent='Vorschau nicht verfügbar';}finally{button.disabled=false;}
+    const preview=++previewGeneration;button.disabled=true;
+    try{const data=await api('private-video-preview',{method:'POST',body:{id:button.dataset.listing,assetId:button.dataset.videoPreview}});if(epoch!==generation||preview!==previewGeneration)return;stopVideos();const video=document.createElement('video');video.controls=true;video.preload='none';video.src=data.url;video.style.maxWidth='100%';button.after(video);await video.play();}
+    catch{if(epoch===generation&&preview===previewGeneration)button.textContent='Vorschau nicht verfügbar';}finally{button.disabled=false;}
    }));
    root.querySelectorAll('[data-video-review]').forEach(form=>form.addEventListener('submit',async e=>{
-    e.preventDefault();const button=e.submitter;button.disabled=true;
-    try{await api('private-video-review',{method:'POST',body:{id:form.dataset.listing,assetId:form.dataset.videoReview,decision:button.name,note:new FormData(form).get('note')}});await load();}
-    catch(error){form.querySelector('[role=status]').textContent=error.message;button.disabled=false;}
+    e.preventDefault();if(form.dataset.submitting==='true')return;const button=e.submitter;if(!button?.name)return;form.dataset.submitting='true';form.querySelectorAll('button').forEach(b=>b.disabled=true);
+    try{await api('private-video-review',{method:'POST',body:{id:form.dataset.listing,assetId:form.dataset.videoReview,decision:button.name,note:new FormData(form).get('note')}});if(epoch===generation)await load();}
+    catch(error){if(epoch===generation){form.querySelector('[role=status]').textContent=error.message;form.dataset.submitting='false';form.querySelectorAll('button').forEach(b=>b.disabled=false);}}
    }));
+   bindPrivateListingModeration(root,{isCurrent:()=>epoch===generation,onReviewed:load});
    const finance=root.querySelector('#commerce-finance-entry');
    finance?.addEventListener('submit',async e=>{
     e.preventDefault();const button=finance.querySelector('button'),output=finance.querySelector('[role=status]');button.disabled=true;
