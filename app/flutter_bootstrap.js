@@ -42,7 +42,7 @@ _flutter.buildConfig = {"engineRevision":"ef0cd000916d64fa0c5d09cc809fa7ad244a57
 for (const build of _flutter.buildConfig.builds) {
   if (build.mainJsPath) {
     const bundle = new URL(build.mainJsPath, document.baseURI);
-    bundle.searchParams.set('grvkn-release', 'grvkn-20261215-r44');
+    bundle.searchParams.set('grvkn-release', 'grvkn-20270101-r52');
     build.mainJsPath = bundle.href;
   }
 }
@@ -57,7 +57,12 @@ for (const build of _flutter.buildConfig.builds) {
       await Promise.all(registrations.filter(registration =>
         registration.scope === scope &&
         [registration.active, registration.waiting, registration.installing]
-          .some(worker => worker?.scriptURL === new URL('flutter_service_worker.js', scope).href)
+          .some(worker => {
+            if (!worker) return false;
+            const previous = new URL(worker.scriptURL);
+            const legacy = new URL('flutter_service_worker.js', scope);
+            return previous.origin === legacy.origin && previous.pathname === legacy.pathname;
+          })
       ).map(registration => registration.unregister()));
     } catch (error) {
       console.warn('GRVKN konnte den bisherigen Offline-Cache nicht bereinigen.', error);
